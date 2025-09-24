@@ -1,1 +1,891 @@
-sddd
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Embossed Polo Shirt - IMPORTAN.CO</title>
+    <link rel="icon" type="image/x-icon" href="https://cdn.orderonline.id/uploads/images_8057151757173758894.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .popup-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            max-width: 350px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .popup-notification.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .gallery-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .countdown-container {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #ffc107;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 8px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-width: 65px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .countdown-item div:first-child {
+            color: #dc3545;
+            font-weight: 800;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .countdown-item div:last-child {
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            padding: 15px;
+            z-index: 900;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-cta.active {
+            transform: translateY(0);
+        }
+        
+        .product-gallery img {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-gallery img:hover {
+            transform: scale(1.03);
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e53e3e;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #FF6347;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 800;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header-sticky shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <img src="https://cdn.orderonline.id/uploads/images_8057151757173758894.jpg" alt="IMPORTAN.CO" class="h-10 w-10 object-contain mr-2">
+                    <span class="text-xl font-bold text-gray-800">IMPORTAN.CO</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#product" class="text-gray-600 hover:text-gray-900 transition">Produk</a>
+                    <a href="#features" class="text-gray-600 hover:text-gray-900 transition">Fitur</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-gray-900 transition">Testimoni</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-gray-900 transition">Galeri</a>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                        <span id="view-counter">1247</span> dilihat
+                    </div>
+                    <div class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">
+                        <span id="stock-counter">42</span> tersisa
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-12 md:py-20 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4">Premium Embossed Polo Shirt</h1>
+                    <p class="text-xl mb-6">Kenyamanan Premium dengan Gaya yang Tak Tertandingi</p>
+                    <div class="bg-white bg-opacity-20 p-4 rounded-lg mb-6">
+                        <div class="flex items-center mb-2">
+                            <span class="text-3xl font-bold">Rp 215.000</span>
+                            <span class="ml-4 text-lg price-original">Rp 548.000</span>
+                            <span class="ml-4 bg-red-500 px-2 py-1 rounded text-sm">61% OFF</span>
+                        </div>
+                        <p class="text-sm">Harga promo berakhir dalam:</p>
+                        <div class="countdown-container mt-2 flex space-x-2">
+                            <div class="countdown-item text-center">
+                                <div class="text-2xl font-bold" id="countdown-hours">08</div>
+                                <div class="text-xs">Jam</div>
+                            </div>
+                            <div class="countdown-item text-center">
+                                <div class="text-2xl font-bold" id="countdown-minutes">45</div>
+                                <div class="text-xs">Menit</div>
+                            </div>
+                            <div class="countdown-item text-center">
+                                <div class="text-2xl font-bold" id="countdown-seconds">30</div>
+                                <div class="text-xs">Detik</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="scrollToForm()" class="bg-white text-purple-700 font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105">
+                        BELI SEKARANG JUGA
+                    </button>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="https://cdn.orderonline.id/uploads/images_4566141758717309962.gif" alt="Premium Embossed Polo Shirt" class="rounded-lg shadow-xl mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Solution Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Masalah yang Sering Dihadapi Pria Modern</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Banyak pria menghadapi kesulitan menemukan pakaian yang nyaman, stylish, dan cocok untuk berbagai kesempatan.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-red-50 p-6 rounded-lg" data-aos="fade-right">
+                    <h3 class="text-xl font-bold text-red-700 mb-3">Masalah</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="x-circle" class="text-red-500 mr-2 mt-1"></i>
+                            <span>Keringat berlebih dan tidak nyaman saat beraktivitas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x-circle" class="text-red-500 mr-2 mt-1"></i>
+                            <span>Bahan yang kaku dan tidak elastis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x-circle" class="text-red-500 mr-2 mt-1"></i>
+                            <span>Gaya yang membosankan dan tidak trendy</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="x-circle" class="text-red-500 mr-2 mt-1"></i>
+                            <span>Harga mahal untuk kualitas biasa saja</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-lg" data-aos="fade-left">
+                    <h3 class="text-xl font-bold text-green-700 mb-3">Solusi</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="text-green-500 mr-2 mt-1"></i>
+                            <span>Teknologi kain bernapas mengatasi keringat berlebih</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="text-green-500 mr-2 mt-1"></i>
+                            <span>Bahan elastis premium untuk kenyamanan maksimal</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="text-green-500 mr-2 mt-1"></i>
+                            <span>Desain embossed elegan yang selalu trendy</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check-circle" class="text-green-500 mr-2 mt-1"></i>
+                            <span>Harga terjangkau dengan kualitas mewah</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Fitur Unggulan Premium Polo Shirt</h2>
+                <p class="text-xl text-gray-600">Didesain khusus untuk kenyamanan dan gaya pria modern Indonesia</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon mx-auto">
+                        <i data-feather="wind" class="text-blue-500" style="width: 30px; height: 30px;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Bahan Bernapas</h3>
+                    <p class="text-gray-600">Kain khusus dengan teknologi sirkulasi udara untuk kenyamanan sepanjang hari.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon mx-auto">
+                        <i data-feather="activity" class="text-green-500" style="width: 30px; height: 30px;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Elastis Premium</h3>
+                    <p class="text-gray-600">Bahan stretch yang memberikan kebebasan bergerak tanpa kehilangan bentuk.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon mx-auto">
+                        <i data-feather="award" class="text-purple-500" style="width: 30px; height: 30px;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Desain Eksklusif</h3>
+                    <p class="text-gray-600">Motif embossed yang elegan dan tidak mudah ditemukan di pasaran.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section id="product" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0" data-aos="fade-right">
+                    <img src="https://cdn.orderonline.id/uploads/images_7034531758717310181.gif" alt="Detail Produk" class="rounded-lg shadow-md">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Spesifikasi Teknis</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Bahan: Kain Elastis Bernapas Premium</h3>
+                                <p class="text-gray-600">Terbuat dari bahan berkualitas tinggi dengan teknologi moisture-wicking.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Desain: Motif Solid Klasik dengan Lengan Pendek</h3>
+                                <p class="text-gray-600">Tampilan elegan yang cocok untuk berbagai kesempatan.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Fleksibilitas: Ideal untuk Acara Kasual Bisnis dan Acara Santai</h3>
+                                <p class="text-gray-600">Dapat digunakan untuk bekerja, meeting, atau acara informal.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Ukuran: Ukuran Asia</h3>
+                                <p class="text-gray-600">Didesain khusus untuk postur tubuh pria Asia.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Performa: Teknologi Kenyamanan Sejuk untuk Pakaian Musim Panas</h3>
+                                <p class="text-gray-600">Tetap sejuk dan nyaman bahkan di cuaca panas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-3 mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold">Kualitas: Dibuat oleh Merek Mewah Ternama</h3>
+                                <p class="text-gray-600">Standar kualitas internasional dengan jahitan presisi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Options -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Pilihan Warna Eksklusif</h2>
+                <p class="text-xl text-gray-600">Dua pilihan warna klasik yang selalu stylish</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="text-center bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rasj-m44lh3g78cl6bc.webp" alt="Putih" class="mx-auto mb-4 rounded">
+                    <h3 class="text-xl font-bold mb-2">Putih Klasik</h3>
+                    <p class="text-gray-600">Elegan dan versatile, cocok untuk segala kesempatan.</p>
+                </div>
+                
+                <div class="text-center bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7rasd-m44lh3g76y0q64.webp" alt="Hitam" class="mx-auto mb-4 rounded">
+                    <h3 class="text-xl font-bold mb-2">Hitam Misterius</h3>
+                    <p class="text-gray-600">Sophisticated dan professional, pilihan sempurna untuk tampilan formal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Panduan Ukuran</h2>
+                <p class="text-xl text-gray-600">Pastikan memilih ukuran yang tepat untuk kenyamanan maksimal</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+                <img src="https://down-id.img.susercontent.com/file/id-11134207-7rbk2-m9tvstyz20hn59.webp" alt="Tabel Ukuran" class="rounded-lg shadow-md w-full">
+                <p class="text-center text-gray-600 mt-4">Ukuran Asia - Silakan lihat tabel untuk kesesuaian yang akurat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Apa Kata Pelanggan Kami?</h2>
+                <p class="text-xl text-gray-600">Ribuan pria Indonesia telah merasakan kenyamanan Premium Polo Shirt</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="avatar bg-blue-100 text-blue-800">AR</div>
+                        <div>
+                            <h4 class="font-bold">Ahmad R.</h4>
+                            <p class="text-sm text-gray-500">Jakarta</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                    </div>
+                    <p class="text-gray-600">"Bahan adem banget bro, dipakai seharian gak gerah sama sekali. Desainnya elegan tapi tetep casual, cocok buat daily wear!"</p>
+                </div>
+                
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="avatar bg-green-100 text-green-800">BS</div>
+                        <div>
+                            <h4 class="font-bold">Budi S.</h4>
+                            <p class="text-sm text-gray-500">Bandung</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                    </div>
+                    <p class="text-gray-600">"Gue udah beli 3 warna, worth it banget! Jahitannya rapi dan kuat meski udah bolak-balik dicuci, gak melar atau pudar warnanya."</p>
+                </div>
+                
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="avatar bg-purple-100 text-purple-800">DW</div>
+                        <div>
+                            <h4 class="font-bold">Dwi W.</h4>
+                            <p class="text-sm text-gray-500">Surabaya</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                    </div>
+                    <p class="text-gray-600">"Cocok banget buat kerja di kantor atau nongkrong casual. Bahannya elastis pas, gak terlalu ketat tapi tetep fit di badan. Recommended!"</p>
+                </div>
+                
+                <div class="testimonial-card p-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center mb-4">
+                        <div class="avatar bg-red-100 text-red-800">FR</div>
+                        <div>
+                            <h4 class="font-bold">Fajar R.</h4>
+                            <p class="text-sm text-gray-500">Medan</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                        <i data-feather="star" class="text-yellow-400 fill-current" style="width: 16px; height: 16px;"></i>
+                    </div>
+                    <p class="text-gray-600">"Harganya emang worth it untuk kualitas segini. Udah gue rekomendasiin ke temen-temen kantor pada beli juga. Puas banget!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Galeri Produk</h2>
+                <p class="text-xl text-gray-600">Lihat detail keindahan dan kualitas Premium Polo Shirt</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="product-gallery" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://cdn.orderonline.id/uploads/images_4566141758717309962.gif" alt="Product 1" class="rounded-lg cursor-pointer" onclick="openModal(this)">
+                </div>
+                <div class="product-gallery" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://cdn.orderonline.id/uploads/images_7034531758717310181.gif" alt="Product 2" class="rounded-lg cursor-pointer" onclick="openModal(this)">
+                </div>
+                <div class="product-gallery" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://cdn.orderonline.id/uploads/images_9384211758717311038.gif" alt="Product 3" class="rounded-lg cursor-pointer" onclick="openModal(this)">
+                </div>
+                <div class="product-gallery" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://cdn.orderonline.id/uploads/images_6699171758717308300.gif" alt="Product 4" class="rounded-lg cursor-pointer" onclick="openModal(this)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 p-8 gradient-bg text-white flex flex-col justify-center">
+                        <h2 class="text-2xl font-bold mb-4">Premium Embossed Polo Shirt</h2>
+                        <div class="mb-4">
+                            <span class="text-3xl font-bold">Rp 215.000</span>
+                            <span class="ml-2 text-lg price-original">Rp 548.000</span>
+                        </div>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center">
+                                <i data-feather="check" class="mr-2" style="width: 18px; height: 18px;"></i>
+                                <span>Bahan premium bernapas</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-feather="check" class="mr-2" style="width: 18px; height: 18px;"></i>
+                                <span>Desain embossed eksklusif</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-feather="check" class="mr-2" style="width: 18px; height: 18px;"></i>
+                                <span>Nyaman untuk aktivitas sehari-hari</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-feather="check" class="mr-2" style="width: 18px; height: 18px;"></i>
+                                <span>Garansi kualitas 30 hari</span>
+                            </li>
+                        </ul>
+                        <div class="bg-white bg-opacity-20 p-3 rounded-lg">
+                            <p class="text-sm font-medium">🔥 Promo terbatas! Stok tinggal <span id="stock-counter-form">42</span> buah</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5 p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Form Pemesanan</h3>
+                        <!-- OrderOnline Embed Code - v8.0.4 -->
+                        <div class="ooef">
+                            <form class="orderonline-embed-form" data-username="vera" data-product-slug="premium-embossed-polo-shirt" data-product-id="68d3e52784d25543ab00cc20" id="oo-embed-form-premium-embossed-polo-shirt-7462" data-origin="orderonline">
+                                <div class="ooef-loader">
+                                    <style>
+                                        .ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}
+                                        @keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                        @-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}
+                                        .ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}
+                                        .ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}
+                                        .ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}
+                                        @-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                        @keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}
+                                    </style>
+                                    <div aria-live="polite" role="status">
+                                        <div>Loading...</div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <script>
+                            if (typeof xLogError != 'function') {
+                                var xLogError = function (error) {
+                                    var req = new XMLHttpRequest();
+                                    var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                                    var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                                    req.open('POST', 'https://api.orderonline.id/log', true);
+                                    req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                                    req.send(params);
+                                };
+                            }
+                            try {
+                                if (typeof xEmbedScript != 'function') {
+                                    var xEmbedScript = function () {
+                                        !function(w, d, e, v, id, t, s) {
+                                            if (d.getElementById(id)) return;
+                                            t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                            s = d.getElementsByTagName(e)[0];
+                                            s.parentNode.insertBefore(t, s);
+                                        }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                                    };
+                                }
+                                if (typeof xEmbedInit != 'function') {
+                                    var xEmbedInit = function (w, n) {
+                                        if (w.ooe) return;
+                                        n = w.ooe = function() {
+                                            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                                        };
+                                        if (!w._ooe) w._ooe = n;
+                                        n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                                    };
+                                }
+                                xEmbedInit(window);
+                                ooe('setup', 'redirect', 'https://vera.orderonline.id');
+                                ooe('init', '5f1a7807a9bf807d6c63d963', '68d3e52784d25543ab00cc20', '68d3e52784d25543ab00cc21', 'oo-embed-form-premium-embossed-polo-shirt-7462', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":false});
+                                if (!window.jQuery) {
+                                    !function(w, d, e, v, id, t, s) {
+                                        if (d.getElementById(id)) return;
+                                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                        t.addEventListener('load', xEmbedScript);
+                                        s = d.getElementsByTagName(e)[0];
+                                        s.parentNode.insertBefore(t, s);
+                                    }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+                                } else {
+                                    xEmbedScript();
+                                }
+                            } catch (e) {
+                                xLogError(e);
+                                throw e;
+                            }
+                        </script>
+                        <!-- End OrderOnline Embed Code -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Pertanyaan Umum</h2>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="border rounded-lg overflow-hidden" data-aos="fade-up">
+                    <button class="flex justify-between items-center w-full p-4 bg-gray-50 text-left font-semibold" onclick="toggleFAQ(this)">
+                        <span>Apakah bahan polo shirt ini nyaman untuk cuaca Indonesia?</span>
+                        <i data-feather="chevron-down" class="transform transition-transform"></i>
+                    </button>
+                    <div class="p-4 hidden">
+                        <p class="text-gray-600">Sangat nyaman! Bahan kami khusus dirancang dengan teknologi bernapas yang menjaga sirkulasi udara optimal, sehingga tetap sejuk meski di cuaca panas Indonesia.</p>
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg overflow-hidden" data-aos="fade-up">
+                    <button class="flex justify-between items-center w-full p-4 bg-gray-50 text-left font-semibold" onclick="toggleFAQ(this)">
+                        <span>Bagaimana cara menentukan ukuran yang tepat?</span>
+                        <i data-feather="chevron-down" class="transform transition-transform"></i>
+                    </button>
+                    <div class="p-4 hidden">
+                        <p class="text-gray-600">Kami menyediakan panduan ukuran detail di halaman ini. Ukuran kami menggunakan standar Asia yang pas untuk postur tubuh pria Indonesia. Jika ragu, silakan hubungi customer service kami.</p>
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg overflow-hidden" data-aos="fade-up">
+                    <button class="flex justify-between items-center w-full p-4 bg-gray-50 text-left font-semibold" onclick="toggleFAQ(this)">
+                        <span>Berapa lama proses pengiriman?</span>
+                        <i data-feather="chevron-down" class="transform transition-transform"></i>
+                    </button>
+                    <div class="p-4 hidden">
+                        <p class="text-gray-600">Biasanya pesanan diproses dalam 1-2 hari kerja dan dikirim via kurir terpercaya. Estimasi pengiriman 2-5 hari kerja tergantung lokasi Anda.</p>
+                    </div>
+                </div>
+                
+                <div class="border rounded-lg overflow-hidden" data-aos="fade-up">
+                    <button class="flex justify-between items-center w-full p-4 bg-gray-50 text-left font-semibold" onclick="toggleFAQ(this)">
+                        <span>Apakah tersedia garansi?</span>
+                        <i data-feather="chevron-down" class="transform transition-transform"></i>
+                    </button>
+                    <div class="p-4 hidden">
+                        <p class="text-gray-600">Ya, kami memberikan garansi kualitas 30 hari. Jika ada masalah dengan produk, Anda dapat menghubungi kami untuk penanganan lebih lanjut.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="flex items-center">
+                        <span class="text-xl font-bold text-gray-800">Rp 215.000</span>
+                        <span class="ml-2 text-sm price-original">Rp 548.000</span>
+                    </div>
+                    <p class="text-sm text-gray-600">Stok terbatas: <span id="stock-counter-sticky">42</span> tersisa</p>
+                </div>
+                <button onclick="scrollToForm()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                    BELI SEKARANG
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div class="gallery-modal" id="gallery-modal">
+        <div class="close-modal" onclick="closeModal()">
+            <i data-feather="x"></i>
+        </div>
+        <img class="modal-content" id="modal-image" src="" alt="">
+    </div>
+
+    <!-- Fake Order Popup -->
+    <div class="popup-notification" id="order-popup">
+        <div class="avatar" id="popup-avatar">RS</div>
+        <div>
+            <p class="font-medium" id="popup-text">Seseorang dari Jakarta baru saja memesan Premium Polo Shirt</p>
+            <p class="text-xs text-gray-500">2 menit yang lalu</p>
+        </div>
+        <button class="ml-4 text-gray-400 hover:text-gray-600" onclick="closePopup()">
+            <i data-feather="x" style="width: 18px; height: 18px;"></i>
+        </button>
+    </div>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Dynamic counters
+        let viewers = 1247;
+        let stock = 42;
+        
+        // Update counters periodically
+        setInterval(() => {
+            viewers += Math.floor(Math.random() * 3);
+            document.getElementById('view-counter').textContent = viewers;
+            document.getElementById('view-counter').style.fontWeight = 'bold';
+            setTimeout(() => {
+                document.getElementById('view-counter').style.fontWeight = 'normal';
+            }, 300);
+        }, 60000);
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const hours = 8 - now.getHours();
+            const minutes = 59 - now.getMinutes();
+            const seconds = 59 - now.getSeconds();
+            
+            document.getElementById('countdown-hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('countdown-minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('countdown-seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Show sticky CTA when scrolling
+        window.addEventListener('scroll', function() {
+            const stickyCta = document.getElementById('sticky-cta');
+            if (window.scrollY > 500) {
+                stickyCta.classList.add('active');
+            } else {
+                stickyCta.classList.remove('active');
+            }
+        });
+        
+        // Scroll to form function
+        function scrollToForm() {
+            const formSection = document.querySelector('.ooef');
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Gallery modal functions
+        function openModal(element) {
+            const modal = document.getElementById('gallery-modal');
+            const modalImg = document.getElementById('modal-image');
+            modal.classList.add('active');
+            modalImg.src = element.src;
+        }
+        
+        function closeModal() {
+            document.getElementById('gallery-modal').classList.remove('active');
+        }
+        
+        // FAQ toggle function
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'block';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+        
+        // Fake order popup
+        const names = ['Ahmad', 'Budi', 'Cahyo', 'Dwi', 'Eko', 'Fajar', 'Gunawan', 'Hadi', 'Irwan', 'Joko'];
+        const cities = ['Jakarta', 'Surabaya', 'Bandung', 'Medan', 'Semarang', 'Yogyakarta', 'Makassar', 'Denpasar', 'Palembang', 'Malang'];
+        
+        function showPopup() {
+            const popup = document.getElementById('order-popup');
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            
+            document.getElementById('popup-avatar').textContent = randomName.charAt(0);
+            document.getElementById('popup-text').textContent = `Seseorang dari ${randomCity} baru saja memesan Premium Polo Shirt`;
+            
+            popup.classList.add('active');
+            
+            setTimeout(() => {
+                if (popup.classList.contains('active')) {
+                    popup.classList.remove('active');
+                }
+            }, 7000);
+        }
+        
+        function closePopup() {
+            document.getElementById('order-popup').classList.remove('active');
+        }
+        
+        // Show popup after 3 seconds
+        setTimeout(showPopup, 3000);
+        
+        // Show popup periodically
+        setInterval(showPopup, 120000);
+    </script>
+</body>
+</html>
